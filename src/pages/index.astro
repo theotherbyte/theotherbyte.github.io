@@ -1,6 +1,6 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import { getPublishedPosts, postPath, siteDescription, siteTitle } from '../posts';
+import { formatPostDate, getPublishedPosts, postPath, siteDescription, siteTitle } from '../posts';
 
 const posts = await getPublishedPosts();
 ---
@@ -14,6 +14,7 @@ const posts = await getPublishedPosts();
         {posts.map(({ id, data }) => (
           <li>
             <a href={postPath(id)}>{data.title}</a>
+            <time datetime={data.pubDate.toISOString()}>{formatPostDate(data.pubDate)}</time>
             <p>{data.description}</p>
           </li>
         ))}
@@ -32,5 +33,6 @@ const posts = await getPublishedPosts();
   section { margin-top: 3rem; }
   ul { padding: 0; list-style: none; }
   li { padding-block: 1rem; border-top: 1px solid var(--line); }
+  li time { display: block; font-size: 0.9rem; }
   li p { margin-block: 0.25rem 0; }
 </style>
