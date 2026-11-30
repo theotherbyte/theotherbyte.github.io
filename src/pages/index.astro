@@ -1,0 +1,36 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { getPublishedPosts, postPath, siteDescription, siteTitle } from '../posts';
+
+const posts = await getPublishedPosts();
+---
+<SiteLayout>
+  <h1>{siteTitle}</h1>
+  <p class="description">{siteDescription}</p>
+  {posts.length > 0 && (
+    <section aria-labelledby="latest">
+      <h2 id="latest">Latest posts</h2>
+      <ul>
+        {posts.map(({ id, data }) => (
+          <li>
+            <a href={postPath(id)}>{data.title}</a>
+            <p>{data.description}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</SiteLayout>
+
+<style>
+  .description {
+    max-width: 36rem;
+    color: var(--muted);
+    font-size: 1.15rem;
+  }
+
+  section { margin-top: 3rem; }
+  ul { padding: 0; list-style: none; }
+  li { padding-block: 1rem; border-top: 1px solid var(--line); }
+  li p { margin-block: 0.25rem 0; }
+</style>
